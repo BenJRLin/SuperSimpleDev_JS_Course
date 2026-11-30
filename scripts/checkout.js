@@ -7,6 +7,9 @@
   const deliveryDate = today.add(7, 'days');
   console.log(deliveryDate.format('dddd, MMMM D'));
 
+
+  function renderOrderSummary() {
+
   let cartSummaryHTML = '';
 
   cart.forEach( (cartItem) => {
@@ -148,6 +151,7 @@ deliveryOptions.forEach((option) => {
     element.addEventListener('click', () => {
       const {productId, deliveryOptionId} = element.dataset
       updateDeliveryOption(productId, deliveryOptionId);
+      renderOrderSummary();
     })
   })
 
@@ -172,3 +176,6 @@ deliveryOptions.forEach((option) => {
 
     });
   });
+}
+
+renderOrderSummary();
